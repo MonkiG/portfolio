@@ -3,6 +3,8 @@ const sharedLinks = [
   { label: "LinkedIn", href: "https://linkedin.com/in/ramonha" },
 ];
 
+const email = "raan.heam@gmail.com";
+
 const languages = [
   "JavaScript",
   "TypeScript",
@@ -26,14 +28,14 @@ export const portfolioContent = {
   es: {
     lang: "es",
     metadata: {
-      title: "Ramon Hernandez",
+      title: "Ramón Hernández",
       description:
-        "Ramon Hernandez - Ingeniero en Computacion y desarrollador web. Enfocado en software confiable, sistemas web utiles y tecnologias modernas.",
+        "Ramón Hernández - Ingeniero en Computación y desarrollador web. Enfocado en software confiable, sistemas web útiles y tecnologías modernas.",
       keywords:
-        "Ramon Hernandez, Puerto Vallarta, Desarrollador Web, Ingeniero en Computacion, Go Developer, JavaScript, Portfolio, Tafer Resorts, Universidad de Guadalajara",
-      ogTitle: "Ramon Hernandez - Portfolio de Ingenieria en Computacion",
+        "Ramón Hernández, Puerto Vallarta, Desarrollador Web, Ingeniero en Computación, Go Developer, JavaScript, Portfolio, Tafer Resorts, Universidad de Guadalajara",
+      ogTitle: "Ramón Hernández - Portfolio de Ingeniería en Computación",
       ogDescription:
-        "Ingeniero en Computacion enfocado en software confiable, sistemas web utiles y tecnologias modernas.",
+        "Ingeniero en Computación enfocado en software confiable, sistemas web útiles y tecnologías modernas.",
       ogUrl: "https://monkig.dev",
     },
     languageSwitch: {
@@ -43,15 +45,21 @@ export const portfolioContent = {
     },
     sectionsLabel: "Secciones del portfolio",
     hero: {
-      eyebrow: "Ingeniero en Computacion - Puerto Vallarta",
-      title: "Ramon Hernandez",
-      introPrefix: "Ingeniero en Computacion por",
+      eyebrow: "Ingeniero en Computación - Puerto Vallarta",
+      title: "Ramón Hernández",
+      introPrefix: "Ingeniero en Computación por",
       universityName: "Universidad de Guadalajara",
       universityUrl: "https://udg.mx/",
       introSuffix:
-        "enfocado en construir software confiable, sistemas web utiles y herramientas practicas con codigo limpio y una curiosidad constante por como funcionan las cosas.",
+        "enfocado en construir software confiable, sistemas web útiles y herramientas prácticas con código limpio y una curiosidad constante por cómo funcionan las cosas.",
       actionsLabel: "Enlaces principales",
       links: sharedLinks,
+      email: {
+        label: "Email",
+        address: email,
+        copiedMessage: "¡Correo copiado al portapapeles!",
+        ariaLabel: "Copiar correo al portapapeles",
+      },
     },
     experience: {
       number: "01",
@@ -75,7 +83,7 @@ export const portfolioContent = {
       number: "02",
       title: "Lenguajes",
       description:
-        "He trabajado y experimentado con una variedad de lenguajes, asi que adaptarme a un nuevo stack suele ser directo: entender sus patrones y herramientas, y construir con intencion.",
+        "He trabajado y experimentado con una variedad de lenguajes, así que adaptarme a un nuevo stack suele ser directo: entender sus patrones y herramientas, y construir con intención.",
       ariaLabel: "Lenguajes y herramientas",
       items: languages,
     },
@@ -91,7 +99,7 @@ export const portfolioContent = {
       number: "04",
       title: "Proyectos",
       loading: "Cargando proyectos...",
-      empty: "Todavia no hay proyectos seleccionados.",
+      empty: "Todavía no hay proyectos seleccionados.",
       error: "No se pudieron cargar los proyectos.",
       visitWebsiteLabel: "Visitar sitio web",
       viewRepositoryLabel: "Ver repositorio en GitHub",
@@ -101,12 +109,12 @@ export const portfolioContent = {
   en: {
     lang: "en",
     metadata: {
-      title: "Ramon Hernandez",
+      title: "Ramón Hernández",
       description:
-        "Ramon Hernandez - Computer Engineer and Web Developer. Passionate about clean code, Go, and web technologies.",
+        "Ramón Hernández - Computer Engineer and Web Developer. Passionate about clean code, Go, and web technologies.",
       keywords:
-        "Ramon Hernandez, Puerto Vallarta, Web Developer, Computer Engineer, Go Developer, JavaScript, Portfolio, Tafer Resorts, Universidad de Guadalajara",
-      ogTitle: "Ramon Hernandez - Computer Engineer Portfolio",
+        "Ramón Hernández, Puerto Vallarta, Web Developer, Computer Engineer, Go Developer, JavaScript, Portfolio, Tafer Resorts, Universidad de Guadalajara",
+      ogTitle: "Ramón Hernández - Computer Engineer Portfolio",
       ogDescription:
         "Computer Engineer focused on reliable software, useful web systems, and modern web technologies.",
       ogUrl: "https://monkig.dev/en/",
@@ -119,7 +127,7 @@ export const portfolioContent = {
     sectionsLabel: "Portfolio sections",
     hero: {
       eyebrow: "Computer Engineer - Puerto Vallarta",
-      title: "Ramon Hernandez",
+      title: "Ramón Hernández",
       introPrefix: "Computer Engineer by",
       universityName: "Universidad de Guadalajara",
       universityUrl: "https://udg.mx/",
@@ -127,6 +135,12 @@ export const portfolioContent = {
         "focused on building reliable software, useful web systems, and practical tools with clean code and a constant curiosity for how things work.",
       actionsLabel: "Primary links",
       links: sharedLinks,
+      email: {
+        label: "Email",
+        address: email,
+        copiedMessage: "Email copied to clipboard!",
+        ariaLabel: "Copy email to clipboard",
+      },
     },
     experience: {
       number: "01",

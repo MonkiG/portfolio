@@ -1,48 +1,48 @@
 ---
-import '../styles/global.css'
+import "../styles/global.css";
 
 const {
-    lang = 'en',
-    title = 'Ramon Hernandez',
-    description = 'Ramon Hernandez - Computer Engineer and Web Developer. Passionate about clean code, Go, and web technologies.',
-    keywords = 'Ramon Hernandez, Puerto Vallarta, Web Developer, Computer Engineer, Go Developer, JavaScript, Portfolio, Tafer Resorts, Universidad de Guadalajara',
-    ogTitle = 'Ramon Hernandez - Computer Engineer Portfolio',
-    ogDescription = 'Computer Engineer focused on reliable software, useful web systems, and modern web technologies.',
-    ogUrl = 'https://monkig.dev',
-    ogImage = 'https://monkig.dev/icon-og.png',
-} = Astro.props
+  lang = "en",
+  title = "Ramón Hernández",
+  description = "Ramón Hernández - Computer Engineer and Web Developer. Passionate about clean code, Go, and web technologies.",
+  keywords = "Ramón Hernández, Puerto Vallarta, Web Developer, Computer Engineer, Go Developer, JavaScript, Portfolio, Tafer Resorts, Universidad de Guadalajara",
+  ogTitle = "Ramón Hernández - Computer Engineer Portfolio",
+  ogDescription = "Computer Engineer focused on reliable software, useful web systems, and modern web technologies.",
+  ogUrl = "https://monkig.dev",
+  ogImage = "https://monkig.dev/icon-og.png",
+} = Astro.props;
 ---
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang={lang}>
-    <head>
-        <meta charset="UTF-8">
-        <link rel="icon" href="/icon.svg" type="image/svg+xml">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-        <title>{title}</title>
-        <meta name="description" content={description}>
-        <meta name="keywords" content={keywords}>
-        <meta name="author" content="Ramon Hernandez">
-        <meta name="robots" content="index, follow">
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content="Ramón Hernández" />
+    <meta name="robots" content="index, follow" />
 
-        <meta property="og:title" content={ogTitle}>
-        <meta property="og:description" content={ogDescription}>
-        <meta property="og:url" content={ogUrl}>
-        <meta property="og:type" content="website">
-        <meta property="og:site_name" content="Ramon Hernandez Portfolio">
-        <meta property="og:image" content={ogImage}>
-        <meta property="og:image:type" content="image/png">
-        <meta property="og:image:width" content="512">
-        <meta property="og:image:height" content="512">
+    <meta property="og:title" content={ogTitle} />
+    <meta property="og:description" content={ogDescription} />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ramón Hernández Portfolio" />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
 
-        <meta name="twitter:card" content="summary_large_image">
-        <meta name="twitter:title" content={ogTitle}>
-        <meta name="twitter:description" content={ogDescription}>
-        <meta name="twitter:image" content={ogImage}>
-    </head>
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={ogTitle} />
+    <meta name="twitter:description" content={ogDescription} />
+    <meta name="twitter:image" content={ogImage} />
+  </head>
 
-    <body>
-        <slot />
-    </body>
+  <body>
+    <slot />
+  </body>
 </html>

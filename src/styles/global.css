@@ -138,6 +138,11 @@ h1 {
     justify-content: center;
     padding: 0 0 5px;
     background: transparent;
+    border: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    -webkit-appearance: none;
     font-weight: 800;
     text-decoration: underline;
     text-decoration-color: currentColor;
@@ -145,7 +150,31 @@ h1 {
     text-underline-offset: 0.35em;
 }
 
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translate(-50%, 12px);
+    padding: 10px 18px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.18);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    z-index: 100;
+}
+
+.toast.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
 .button.primary,
+.button:hover,
 .link-list a:hover {
     color: var(--accent-strong);
 }

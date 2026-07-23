@@ -8,6 +8,7 @@ const {
   introSuffix,
   actionsLabel,
   links,
+  email,
 } = Astro.props;
 ---
 
@@ -25,6 +26,49 @@ const {
           {link.label}
         </a>
       ))}
+      <button
+        type="button"
+        class="button"
+        aria-label={email.ariaLabel}
+        data-copy-email={email.address}
+        data-copied-message={email.copiedMessage}
+      >
+        {email.label}
+      </button>
     </div>
   </div>
 </section>
+
+<div id="toast" class="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+
+<script>
+  const toast = document.getElementById("toast");
+  let toastTimer;
+  function showToast(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add("is-visible");
+    toast.setAttribute("aria-hidden", "false");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("is-visible");
+      toast.setAttribute("aria-hidden", "true");
+    }, 2500);
+  }
+  document.querySelectorAll("[data-copy-email]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const value = btn.dataset.copyEmail;
+      try {
+        await navigator.clipboard.writeText(value);
+      } catch {
+        const ta = document.createElement("textarea");
+        ta.value = value;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        ta.remove();
+      }
+      showToast(btn.dataset.copiedMessage);
+    });
+  });
+</script>
