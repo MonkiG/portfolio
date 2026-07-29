@@ -1,5 +1,6 @@
 ---
 import SiteNav from "./SiteNav.astro";
+import { slugify } from "../utils/slug";
 import "../styles/blog.css";
 
 const { content, posts } = Astro.props;
@@ -72,7 +73,7 @@ const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
                 {dateFormatter.format(post.data.date)}
               </time>
               <div class="post-item__body">
-                <a class="post-item__title" href={`/blog/${post.id}`}>
+                <a class="post-item__title" href={`/blog/${slugify(post.data.title)}`}>
                   {post.data.title}
                 </a>
                 <p class="post-item__desc">{post.data.description}</p>

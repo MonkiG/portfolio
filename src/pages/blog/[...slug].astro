@@ -2,16 +2,18 @@
 import { getCollection, render } from 'astro:content'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import SiteNav from '../../components/SiteNav.astro'
+import { slugify } from '../../utils/slug'
 import '../../styles/blog.css'
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog', ({ data }) => !data.draft)
-  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }))
+  return posts.map((post) => ({ params: { slug: slugify(post.data.title) }, props: { post } }))
 }
 
 const { post } = Astro.props
 const { Content } = await render(post)
 
+const slug = slugify(post.data.title)
 const isEn = post.data.lang === 'en'
 const backHref = isEn ? '/en/blog' : '/blog'
 const backLabel = isEn ? 'Back to blog' : 'Volver al blog'
@@ -26,11 +28,11 @@ const dateFormatter = new Intl.DateTimeFormat(post.data.lang, {
 
 <BaseLayout
   lang={post.data.lang}
-  title={`${post.data.title} — Ramón Hernández`}
+  title={`${post.data.title} | Ramón Hernández`}
   description={post.data.description}
   ogTitle={post.data.title}
   ogDescription={post.data.description}
-  ogUrl={`https://monkig.dev/blog/${post.id}`}
+  ogUrl={`https://monkig.dev/blog/${slug}`}
 >
   <main class="shell">
     <SiteNav />

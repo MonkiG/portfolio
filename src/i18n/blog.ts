@@ -2,7 +2,7 @@ export const blogContent = {
   es: {
     lang: "es",
     locale: "es",
-    metaTitle: "Blog — Ramón Hernández",
+    metaTitle: "Blog | Ramón Hernández",
     metaDescription:
       "Bitácora de aprendizaje de Ramón Hernández — notas sobre software, sistemas y las cosas que voy aprendiendo.",
     ogUrl: "https://monkig.dev/blog",
@@ -31,7 +31,7 @@ export const blogContent = {
   en: {
     lang: "en",
     locale: "en",
-    metaTitle: "Blog — Ramón Hernández",
+    metaTitle: "Blog | Ramón Hernández",
     metaDescription:
       "Learning journal by Ramón Hernández — notes on software, systems, and the things I'm learning.",
     ogUrl: "https://monkig.dev/en/blog",
