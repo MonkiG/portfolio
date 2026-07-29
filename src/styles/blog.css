@@ -1,0 +1,389 @@
+/* ---- Site nav (blog header) ---- */
+.site-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 24px 0;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--line);
+}
+
+.site-nav__brand {
+    font-size: 0.95rem;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.site-nav__brand:hover {
+    color: var(--accent-strong);
+}
+
+.site-nav__right {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 24px;
+}
+
+.site-nav__links {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+/* Tighter, slightly smaller social icons when they sit in the header */
+.site-nav__right .social-links {
+    gap: 2px;
+}
+
+.site-nav__right .social-link {
+    width: 38px;
+    height: 38px;
+}
+
+.site-nav__link {
+    color: var(--accent-strong);
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    text-decoration-color: currentColor;
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.35em;
+}
+
+.site-nav__link:hover {
+    color: var(--warm);
+}
+
+/* ---- Back arrow above a post ---- */
+.post__back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 12px;
+    color: var(--warm);
+    font-size: 1.6rem;
+    font-weight: 800;
+    line-height: 1;
+    text-decoration: none;
+    transition: transform 0.15s ease;
+}
+
+.post__back:hover {
+    color: var(--accent-strong);
+    transform: translateX(-3px);
+}
+
+/* ---- Blog intro ---- */
+.blog-intro {
+    padding: clamp(28px, 5vw, 56px) 0 8px;
+}
+
+.blog-title {
+    display: block;
+    grid-column: auto;
+    max-width: none;
+    margin-bottom: 18px;
+    font-size: clamp(3rem, 8vw, 5.5rem);
+    line-height: 0.95;
+}
+
+.blog-lede {
+    grid-column: auto;
+    max-width: 640px;
+    margin-bottom: 0;
+}
+
+.blog-empty {
+    padding: 40px 0;
+    font-size: 1.1rem;
+}
+
+/* ---- Filters ---- */
+.blog-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px 32px;
+    margin-top: 40px;
+    padding-bottom: 4px;
+}
+
+.filter-group {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+.filter-label {
+    margin-right: 4px;
+    color: var(--muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+}
+
+.filter-pill {
+    padding: 5px 12px;
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font: inherit;
+    font-size: 0.82rem;
+    font-weight: 800;
+    cursor: pointer;
+    -webkit-appearance: none;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.filter-pill:hover {
+    color: var(--accent-strong);
+    border-color: var(--accent);
+}
+
+.filter-pill.is-active {
+    background: var(--accent-strong);
+    border-color: var(--accent-strong);
+    color: var(--paper);
+}
+
+/* Keep the active pill's label readable on hover instead of inverting it */
+.filter-pill.is-active:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--paper);
+}
+
+/* ---- Language toggle in nav ---- */
+.site-nav__toggle {
+    color: var(--warm);
+}
+
+.site-nav__toggle:hover {
+    color: var(--accent-strong);
+}
+
+/* ---- Post list ---- */
+.post-list-blog {
+    margin: 40px 0 64px;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--line);
+}
+
+.post-item {
+    display: grid;
+    grid-template-columns: minmax(120px, 0.28fr) minmax(0, 1fr);
+    gap: 24px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+/* `display: grid` above outranks the UA `[hidden]` rule, so filtered-out
+   posts would stay visible without this explicit override. */
+.post-item[hidden] {
+    display: none;
+}
+
+.post-item__date {
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 700;
+    padding-top: 4px;
+}
+
+.post-item__title {
+    display: inline-block;
+    font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+    font-weight: 900;
+    text-decoration-color: rgba(13, 107, 95, 0.35);
+}
+
+.post-item__desc {
+    margin: 8px 0 14px;
+    color: #333;
+    line-height: 1.6;
+}
+
+.post-item__meta,
+.post__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.lang-badge {
+    padding: 3px 8px;
+    background: var(--accent-strong);
+    color: var(--paper);
+    font-size: 0.7rem;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    border-radius: 3px;
+}
+
+.tag {
+    padding: 4px 9px;
+    background: var(--soft);
+    color: var(--accent-strong);
+    font-size: 0.8rem;
+    font-weight: 800;
+    border-radius: 3px;
+}
+
+/* ---- Single post ---- */
+.post {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: clamp(28px, 5vw, 56px) 0 80px;
+}
+
+.post__header {
+    padding-bottom: 28px;
+    margin-bottom: 36px;
+    border-bottom: 1px solid var(--line);
+}
+
+.post__meta {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.post__title {
+    display: block;
+    grid-column: auto;
+    max-width: none;
+    margin-bottom: 18px;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    line-height: 1;
+}
+
+/* ---- Prose body ---- */
+.post__body {
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--ink);
+}
+
+.post__body > * {
+    margin-top: 0;
+    margin-bottom: 1.35em;
+}
+
+.post__body h2 {
+    display: block;
+    grid-column: auto;
+    margin-top: 2em;
+    margin-bottom: 0.6em;
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    line-height: 1.2;
+}
+
+.post__body h3 {
+    margin-top: 1.6em;
+    margin-bottom: 0.5em;
+    font-size: 1.3rem;
+    font-weight: 900;
+}
+
+.post__body a {
+    color: var(--accent-strong);
+    font-weight: 600;
+}
+
+.post__body ul,
+.post__body ol {
+    padding-left: 1.4em;
+}
+
+.post__body li {
+    margin-bottom: 0.5em;
+}
+
+.post__body blockquote {
+    margin-left: 0;
+    padding: 4px 0 4px 20px;
+    border-left: 4px solid var(--accent);
+    color: var(--muted);
+    font-style: italic;
+}
+
+.post__body img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+.post__body hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 2.5em 0;
+}
+
+/* Inline code */
+.post__body :not(pre) > code {
+    padding: 2px 6px;
+    background: var(--soft);
+    color: var(--accent-strong);
+    font-size: 0.88em;
+    border-radius: 4px;
+}
+
+/* Shiki code blocks */
+.post__body pre.astro-code {
+    padding: 18px 20px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    tab-size: 2;
+}
+
+.post__body pre.astro-code code {
+    font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+/* Mermaid diagrams */
+.post__body pre.mermaid {
+    display: flex;
+    justify-content: center;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.post__body pre.mermaid svg {
+    max-width: 100%;
+    height: auto;
+}
+
+@media (max-width: 820px) {
+    .site-nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .site-nav__links {
+        gap: 18px;
+    }
+
+    .post-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+    }
+}

@@ -1,0 +1,33 @@
+---
+import SocialLinks from './SocialLinks.astro'
+import { sharedLinks, email } from '../i18n/content'
+
+const { nav, toggle } = Astro.props
+
+const n = {
+  homeHref: '/',
+  homeLabel: 'Home',
+  ...(nav ?? {}),
+}
+
+const emailInfo = {
+  address: email,
+  copiedMessage: 'Email copied to clipboard!',
+  ariaLabel: 'Copy email to clipboard',
+}
+---
+
+<header class="site-nav">
+  <a class="site-nav__brand" href={n.homeHref}>Ramón Hernández</a>
+  <div class="site-nav__right">
+    <nav class="site-nav__links" aria-label="Site">
+      <a class="site-nav__link" href={n.homeHref}>{n.homeLabel}</a>
+      {toggle && (
+        <a class="site-nav__link site-nav__toggle" href={toggle.href} aria-label={toggle.ariaLabel}>
+          {toggle.label}
+        </a>
+      )}
+    </nav>
+    <SocialLinks links={sharedLinks} email={emailInfo} actionsLabel="Social links" />
+  </div>
+</header>

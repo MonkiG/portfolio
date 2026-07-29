@@ -1,7 +1,10 @@
 ---
-const { href, label, ariaLabel } = Astro.props;
+const { href, label, ariaLabel, blogHref, blogLabel, blogAriaLabel } = Astro.props
 ---
 
 <nav class="topbar" aria-label="Language">
+  {blogHref && (
+    <a class="language-switch" href={blogHref} aria-label={blogAriaLabel}>{blogLabel}</a>
+  )}
   <a class="language-switch" href={href} aria-label={ariaLabel}>{label}</a>
 </nav>

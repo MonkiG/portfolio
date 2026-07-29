@@ -1,9 +1,9 @@
-const sharedLinks = [
+export const sharedLinks = [
   { label: "GitHub", href: "https://github.com/monkig", primary: true },
   { label: "LinkedIn", href: "https://linkedin.com/in/ramonha" },
 ];
 
-const email = "raan.heam@gmail.com";
+export const email = "raan.heam@gmail.com";
 
 const languages = [
   "JavaScript",
@@ -42,6 +42,9 @@ export const portfolioContent = {
       href: "/en/",
       label: "English",
       ariaLabel: "Switch language to English",
+      blogHref: "/blog",
+      blogLabel: "Blog",
+      blogAriaLabel: "Ir al blog",
     },
     sectionsLabel: "Secciones del portfolio",
     hero: {
@@ -123,6 +126,9 @@ export const portfolioContent = {
       href: "/",
       label: "Espanol",
       ariaLabel: "Cambiar idioma a espanol",
+      blogHref: "/en/blog",
+      blogLabel: "Blog",
+      blogAriaLabel: "Go to the blog",
     },
     sectionsLabel: "Portfolio sections",
     hero: {

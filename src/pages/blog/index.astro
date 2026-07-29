@@ -1,0 +1,23 @@
+---
+import { getCollection } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import BlogList from '../../components/BlogList.astro'
+import { blogContent } from '../../i18n/blog'
+
+const content = blogContent.es
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
+)
+---
+
+<BaseLayout
+  lang={content.lang}
+  title={content.metaTitle}
+  description={content.metaDescription}
+  ogTitle={content.metaTitle}
+  ogDescription={content.metaDescription}
+  ogUrl={content.ogUrl}
+>
+  <BlogList content={content} posts={posts} />
+</BaseLayout>
