@@ -1,0 +1,83 @@
+---
+import { getCollection, render } from 'astro:content'
+import BaseLayout from '../../layouts/BaseLayout.astro'
+import SiteNav from '../../components/SiteNav.astro'
+import { slugify } from '../../utils/slug'
+import '../../styles/blog.css'
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft)
+  return posts.map((post) => ({ params: { slug: slugify(post.data.title) }, props: { post } }))
+}
+
+const { post } = Astro.props
+const { Content } = await render(post)
+
+const slug = slugify(post.data.title)
+const isEn = post.data.lang === 'en'
+const backHref = isEn ? '/en/blog' : '/blog'
+const backLabel = isEn ? 'Back to blog' : 'Volver al blog'
+
+const dateFormatter = new Intl.DateTimeFormat(post.data.lang, {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+  timeZone: 'UTC',
+})
+---
+
+<BaseLayout
+  lang={post.data.lang}
+  title={`${post.data.title} | Ramón Hernández`}
+  description={post.data.description}
+  ogTitle={post.data.title}
+  ogDescription={post.data.description}
+  ogUrl={`https://monkig.dev/blog/${slug}`}
+>
+  <main class="shell">
+    <SiteNav />
+
+    <article class="post">
+      <a class="post__back" href={backHref} aria-label={backLabel}>←</a>
+      <header class="post__header">
+        <div class="post__meta">
+          <time datetime={post.data.date.toISOString()}>
+            {dateFormatter.format(post.data.date)}
+          </time>
+          <span class="lang-badge">{post.data.lang.toUpperCase()}</span>
+        </div>
+        <h1 class="post__title">{post.data.title}</h1>
+        {
+          post.data.tags.length > 0 && (
+            <div class="post__tags">
+              {post.data.tags.map((tag) => (
+                <span class="tag">{tag}</span>
+              ))}
+            </div>
+          )
+        }
+      </header>
+
+      <div class="post__body">
+        <Content />
+      </div>
+    </article>
+  </main>
+</BaseLayout>
+
+<script>
+  import mermaid from 'mermaid'
+
+  mermaid.initialize({ startOnLoad: false, theme: 'neutral' })
+
+  document.querySelectorAll('code.language-mermaid').forEach((code) => {
+    const pre = code.closest('pre')
+    if (!pre) return
+    const el = document.createElement('pre')
+    el.className = 'mermaid'
+    el.textContent = code.textContent
+    pre.replaceWith(el)
+  })
+
+  mermaid.run()
+</script>

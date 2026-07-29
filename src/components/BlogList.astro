@@ -1,0 +1,129 @@
+---
+import SiteNav from "./SiteNav.astro";
+import { slugify } from "../utils/slug";
+import "../styles/blog.css";
+
+const { content, posts } = Astro.props;
+
+const dateFormatter = new Intl.DateTimeFormat(content.locale, {
+  year: "numeric",
+  month: "short",
+  day: "numeric",
+  timeZone: "UTC",
+});
+
+// Filter dimensions available across all posts (both routes list everything).
+const presentLangs = [...new Set(posts.map((p) => p.data.lang))].sort();
+const allTags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+---
+
+<main class="shell">
+  <SiteNav nav={content.nav} toggle={content.toggle} />
+
+  <section class="blog-intro">
+    <p class="eyebrow">{content.eyebrow}</p>
+    <h1 class="blog-title">{content.title}</h1>
+    <p class="lede blog-lede">{content.lede}</p>
+  </section>
+
+  {
+    posts.length === 0 ? (
+      <p class="muted blog-empty">{content.empty}</p>
+    ) : (
+      <>
+        {(presentLangs.length > 1 || allTags.length > 0) && (
+          <div class="blog-filters" aria-label={content.filters.langLabel}>
+            {presentLangs.length > 1 && (
+              <div class="filter-group" data-filter="lang">
+                <span class="filter-label">{content.filters.langLabel}</span>
+                <button class="filter-pill is-active" data-value="all" type="button">
+                  {content.filters.all}
+                </button>
+                {presentLangs.map((lang) => (
+                  <button class="filter-pill" data-value={lang} type="button">
+                    {lang.toUpperCase()}
+                  </button>
+                ))}
+              </div>
+            )}
+            {allTags.length > 0 && (
+              <div class="filter-group" data-filter="tag">
+                <span class="filter-label">{content.filters.tagLabel}</span>
+                <button class="filter-pill is-active" data-value="all" type="button">
+                  {content.filters.all}
+                </button>
+                {allTags.map((tag) => (
+                  <button class="filter-pill" data-value={tag} type="button">
+                    {tag}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        <ul class="post-list-blog">
+          {posts.map((post) => (
+            <li
+              class="post-item"
+              data-lang={post.data.lang}
+              data-tags={post.data.tags.join(" ")}
+            >
+              <time class="post-item__date" datetime={post.data.date.toISOString()}>
+                {dateFormatter.format(post.data.date)}
+              </time>
+              <div class="post-item__body">
+                <a class="post-item__title" href={`/blog/${slugify(post.data.title)}`}>
+                  {post.data.title}
+                </a>
+                <p class="post-item__desc">{post.data.description}</p>
+                <div class="post-item__meta">
+                  <span class="lang-badge">{post.data.lang.toUpperCase()}</span>
+                  {post.data.tags.map((tag) => (
+                    <span class="tag">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </li>
+          ))}
+        </ul>
+
+        <p class="muted blog-empty" data-filter-empty hidden>
+          {content.noMatch}
+        </p>
+      </>
+    )
+  }
+</main>
+
+<script>
+  const state = { lang: "all", tag: "all" }
+  const items = Array.from(document.querySelectorAll(".post-item"))
+  const emptyEl = document.querySelector("[data-filter-empty]")
+
+  function apply() {
+    let visible = 0
+    items.forEach((li) => {
+      const tags = (li.dataset.tags || "").split(" ").filter(Boolean)
+      const okLang = state.lang === "all" || li.dataset.lang === state.lang
+      const okTag = state.tag === "all" || tags.includes(state.tag)
+      const show = okLang && okTag
+      li.hidden = !show
+      if (show) visible++
+    })
+    if (emptyEl) emptyEl.hidden = visible !== 0
+  }
+
+  document.querySelectorAll(".filter-group").forEach((group) => {
+    const dim = group.dataset.filter
+    group.querySelectorAll(".filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state[dim] = btn.dataset.value
+        group
+          .querySelectorAll(".filter-pill")
+          .forEach((b) => b.classList.toggle("is-active", b === btn))
+        apply()
+      })
+    })
+  })
+</script>
