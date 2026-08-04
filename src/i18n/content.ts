@@ -67,18 +67,45 @@ export const portfolioContent = {
     experience: {
       number: "01",
       title: "Experiencia",
+      detailsLabel: "Ver detalles",
+      closeLabel: "Cerrar",
       items: [
         {
           period: "Marzo 2025 - Presente",
           role: "Desarrollador Web",
           organization: "Tafer Resorts",
           url: "https://www.taferresorts.com/",
+          location: "Puerto Vallarta, México",
+          details: [
+            "Desarrollé y optimicé el sitio web de Palmar Beach Resort & SPA en Cancún, mejorando la experiencia de usuario y el rendimiento de la plataforma tras su adquisición, usando Laravel 11 y Vue.",
+            "Mantuve y optimicé múltiples sitios web de TAFER Resorts (Garza Blanca, Hotel Mousai, Villa del Palmar, Sierra Lago), asegurando consistencia de marca, alto rendimiento y disponibilidad con PHP 7.1 y Vue 2.",
+            "Realicé la evaluación técnica de un proyecto entregado por un socio, identificando problemas de arquitectura, modelado de datos y frontend; refactoricé componentes y mejoré el rendimiento, reduciendo la deuda técnica.",
+            "Definí una estrategia de remigración, incluyendo el rediseño del modelo de datos del CMS, la evaluación del stack actual y la propuesta de una arquitectura frontend desacoplada enfocada en escalabilidad y reutilización de componentes.",
+          ],
+        },
+        {
+          period: "Finales 2024 - Principios 2025",
+          role: "Profesor Asistente — Bases de Datos NoSQL",
+          organization: "Centro Universitario de la Costa",
+          url: "https://www.cuc.udg.mx/",
+          location: "Puerto Vallarta, México",
+          details: [
+            "Impartí clases y sesiones prácticas sobre conceptos de bases de datos no relacionales, continuando en el rol después de graduarme.",
+            "Apoyé a estudiantes con tareas, dudas técnicas, modelado de bases de datos e implementación de soluciones NoSQL.",
+            "Asistí al profesor con la preparación del curso, actividades en clase, asignaciones y otras responsabilidades académicas relacionadas con la materia.",
+          ],
         },
         {
           period: "Marzo 2024 - Agosto 2024",
           role: "Desarrollador Web - Practicante de Servicio Social",
           organization: "Centro Universitario de la Costa",
           url: "https://www.cuc.udg.mx/",
+          location: "Puerto Vallarta, México",
+          details: [
+            "Trabajé con arquitectura MVC usando Laravel 10, incluyendo bases de datos MySQL, ORM Eloquent, plantillas Blade y pruebas con PHPUnit; utilicé Livewire para componentes reactivos.",
+            "Mantuve y mejoré aplicaciones internas existentes.",
+            "Desarrollé nuevas aplicaciones para cumplir requerimientos administrativos y académicos.",
+          ],
         },
       ],
     },
@@ -153,18 +180,45 @@ export const portfolioContent = {
     experience: {
       number: "01",
       title: "Experience",
+      detailsLabel: "View details",
+      closeLabel: "Close",
       items: [
         {
           period: "March 2025 - Present",
           role: "Web Developer",
           organization: "Tafer Resorts",
           url: "https://www.taferresorts.com/",
+          location: "Puerto Vallarta, Mexico",
+          details: [
+            "Developed and optimized the website for Palmar Beach Resort & SPA in Cancún, improving user experience and platform performance after its acquisition, using Laravel 11 and Vue.",
+            "Maintained and optimized multiple websites across TAFER Resorts (Garza Blanca, Hotel Mousai, Villa del Palmar, Sierra Lago), ensuring brand consistency, high performance, and availability using PHP 7.1 and Vue 2.",
+            "Conducted technical evaluation of a partner-delivered project, identifying architectural, data modeling, and frontend issues; refactored components and improved performance, reducing technical debt.",
+            "Defined a remigration strategy, including CMS data model redesign, evaluation of the current stack, and proposal of a decoupled frontend architecture focused on scalability and component reuse.",
+          ],
+        },
+        {
+          period: "Late 2024 - Early 2025",
+          role: "Teaching Assistant — NoSQL Databases",
+          organization: "Centro Universitario de la Costa",
+          url: "https://www.cuc.udg.mx/",
+          location: "Puerto Vallarta, Mexico",
+          details: [
+            "Delivered lectures and practical sessions on non-relational database concepts, continuing in the role after graduation.",
+            "Supported students with coursework, technical questions, database modeling, and the implementation of NoSQL solutions.",
+            "Assisted the professor with course preparation, classroom activities, assignments, and other academic responsibilities related to the subject.",
+          ],
         },
         {
           period: "March 2024 - August 2024",
           role: "Web Developer - Social Service Intern",
           organization: "Centro Universitario de la Costa",
           url: "https://www.cuc.udg.mx/",
+          location: "Puerto Vallarta, Mexico",
+          details: [
+            "Worked with MVC architecture using Laravel 10, including MySQL databases, Eloquent ORM, Blade templates, and PHPUnit testing; utilized Livewire for reactive components.",
+            "Maintained and improved existing internal applications.",
+            "Developed new applications to meet administrative and academic requirements.",
+          ],
         },
       ],
     },

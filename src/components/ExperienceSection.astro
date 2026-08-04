@@ -1,20 +1,91 @@
 ---
 import SectionHeading from './SectionHeading.astro'
 
-const { number, title, items } = Astro.props
+const { number, title, items, detailsLabel, closeLabel } = Astro.props
 ---
 
 <section class="panel experience" aria-labelledby="experience-title">
     <SectionHeading number={number} title={title} id="experience-title" />
-    <ol class="timeline">
-        {items.map((item) => (
-            <li>
-                <time>{item.period}</time>
-                <div>
-                    <strong>{item.role}</strong>
-                    <a href={item.url} target="_blank">{item.organization}</a>
+    <ol class="exp-list">
+        {items.map((item, index) => (
+            <li class="exp-entry">
+                <p class="exp-period">{item.period}</p>
+                <div class="exp-body">
+                    <div class="exp-heading">
+                        <h3 class="exp-role">{item.role}</h3>
+                        {item.details && item.details.length > 0 && (
+                            <button
+                                type="button"
+                                class="exp-trigger"
+                                data-dialog-open={`exp-modal-${index}`}
+                                aria-label={detailsLabel}
+                                data-tooltip={detailsLabel}
+                            >
+                                <svg aria-hidden="true" viewBox="0 0 24 24">
+                                    <polyline points="15 3 21 3 21 9" />
+                                    <polyline points="9 21 3 21 3 15" />
+                                    <line x1="21" y1="3" x2="14" y2="10" />
+                                    <line x1="3" y1="21" x2="10" y2="14" />
+                                </svg>
+                            </button>
+                        )}
+                    </div>
+                    <p class="exp-meta">
+                        <a class="exp-org" href={item.url} target="_blank" rel="noopener noreferrer">
+                            <span>{item.organization}</span>
+                            <svg class="exp-arrow" aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="M7 17 17 7" />
+                                <path d="M8 7h9v9" />
+                            </svg>
+                        </a>
+                        {item.location && <span class="exp-place">{item.location}</span>}
+                    </p>
                 </div>
+
+                {item.details && item.details.length > 0 && (
+                    <dialog id={`exp-modal-${index}`} class="exp-modal" aria-labelledby={`exp-modal-title-${index}`}>
+                        <div class="exp-modal-inner">
+                            <button type="button" class="exp-modal-close" data-dialog-close aria-label={closeLabel}>
+                                <svg aria-hidden="true" viewBox="0 0 24 24">
+                                    <path d="M6 6 18 18" />
+                                    <path d="M18 6 6 18" />
+                                </svg>
+                            </button>
+                            <p class="exp-modal-period">{item.period}</p>
+                            <h3 id={`exp-modal-title-${index}`}>{item.role}</h3>
+                            <p class="exp-modal-org">
+                                <a href={item.url} target="_blank" rel="noopener noreferrer">{item.organization}</a>
+                                {item.location ? ` · ${item.location}` : ''}
+                            </p>
+                            <ul class="exp-details">
+                                {item.details.map((detail) => (
+                                    <li>{detail}</li>
+                                ))}
+                            </ul>
+                        </div>
+                    </dialog>
+                )}
             </li>
         ))}
     </ol>
 </section>
+
+<script>
+    document.querySelectorAll('[data-dialog-open]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-dialog-open')
+            const dialog = id && document.getElementById(id)
+            if (dialog instanceof HTMLDialogElement) {
+                dialog.showModal()
+            }
+        })
+    })
+
+    document.querySelectorAll('dialog.exp-modal').forEach((dialog) => {
+        if (!(dialog instanceof HTMLDialogElement)) return
+        dialog.querySelector('[data-dialog-close]')?.addEventListener('click', () => dialog.close())
+        dialog.addEventListener('click', (event) => {
+            if (event.target === dialog) dialog.close()
+        })
+    })
+</script>
