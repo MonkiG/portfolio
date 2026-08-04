@@ -1,6 +1,6 @@
 ---
 title: "Pan de Marea"
-summary: "A vibecoded game built with PhaserJS, made together with Codex, Claude Code and OpenCode. 🤖🍞"
+summary: "A vibecoded game built with PhaserJS, made together with Codex, Claude Code and OpenCode. 🍞🌊"
 linkKey: "pan-de-marea-game"
 repo: "https://github.com/MonkiG/pan-de-marea-game"
 homepage: "https://pandemarea.monkig.dev"

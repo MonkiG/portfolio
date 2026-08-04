@@ -28,7 +28,14 @@ const {
     <header class="project-detail-header">
       <div class="project-detail-title">
         <h1>{title}</h1>
-        {vibecoded && <span class="vibecoded-badge">🤖 {vibecodedLabel}</span>}
+        {vibecoded && (
+          <span class="vibecoded-badge">
+            <svg class="vibecoded-badge-icon" aria-hidden="true" viewBox="0 0 24 24">
+              <path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" />
+            </svg>
+            {vibecodedLabel}
+          </span>
+        )}
       </div>
       {stack.length > 0 && (
         <div class="project-stack" aria-label={stackLabel}>
