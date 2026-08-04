@@ -1,26 +1,106 @@
 ---
-import SectionHeading from './SectionHeading.astro'
+import { getCollection } from "astro:content";
+import SectionHeading from "./SectionHeading.astro";
 
-const { number, title, loading, empty, error, visitWebsiteLabel, viewRepositoryLabel, gifAlt } = Astro.props
+const {
+  lang = "en",
+  number,
+  title,
+  empty,
+  visitWebsiteLabel,
+  viewRepositoryLabel,
+  detailsLabel,
+  vibecodedLabel,
+  gifAlt,
+} = Astro.props;
+
+const localePrefix = `${lang}/`;
+const detailBase = lang === "es" ? "/proyectos" : "/en/projects";
+
+const projects = (await getCollection("projects"))
+  .filter((entry) => entry.id.startsWith(localePrefix))
+  .sort((a, b) => a.data.order - b.data.order)
+  .map((entry) => ({
+    slug: entry.id.slice(localePrefix.length),
+    ...entry.data,
+  }));
 ---
 
 <section class="panel projects" aria-labelledby="projects-title">
-    <SectionHeading number={number} title={title} id="projects-title" className="project-heading" />
-    <ul
-        id="github-projects"
-        class="project-list"
-        aria-live="polite"
-        data-empty={empty}
-        data-error={error}
-        data-website-label={visitWebsiteLabel}
-        data-repository-label={viewRepositoryLabel}
-    >
-        <li class="muted">{loading}</li>
-    </ul>
-    <figure class="projects-gif">
-        <img
-            src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdDExbWlyNTk5NW1paDhoN2lkcGVycHU4YzZ3NGk1ZXA5ZGhuYnhrcSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/QMHoU66sBXqqLqYvGO/giphy.gif"
-            alt={gifAlt}
-        />
-    </figure>
+  <SectionHeading number={number} title={title} id="projects-title" className="project-heading" />
+  <ul id="github-projects" class="project-list">
+    {projects.length === 0 && <li class="muted">{empty}</li>}
+    {projects.map((project) => (
+      <li>
+        <div class="project-entry">
+          <div class="project-header">
+            <div class="project-title-group">
+              {project.detailPage ? (
+                <a class="project-title-link" href={`${detailBase}/${project.slug}`} aria-label={`${detailsLabel}: ${project.title}`}>
+                  <strong class="project-title">{project.title}</strong>
+                </a>
+              ) : (
+                <strong class="project-title project-title--static">{project.title}</strong>
+              )}
+              {project.vibecoded && (
+                <span class="vibecoded-badge">🤖 {vibecodedLabel}</span>
+              )}
+            </div>
+            <div class="project-actions">
+              {project.detailPage && (
+                <a
+                  class="project-icon-link"
+                  href={`${detailBase}/${project.slug}`}
+                  aria-label={`${detailsLabel}: ${project.title}`}
+                  data-tooltip={detailsLabel}
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M10.5 13.5 13.5 10.5" />
+                    <path d="M8.75 15.25a3.18 3.18 0 0 1-4.5 0 3.18 3.18 0 0 1 0-4.5l2.5-2.5a3.18 3.18 0 0 1 4.5 0" />
+                    <path d="M12.75 15.75a3.18 3.18 0 0 0 4.5 0l2.5-2.5a3.18 3.18 0 0 0 0-4.5 3.18 3.18 0 0 0-4.5 0" />
+                  </svg>
+                </a>
+              )}
+              {project.homepage && (
+                <a
+                  class="project-icon-link"
+                  href={project.homepage}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${visitWebsiteLabel}: ${project.title}`}
+                  data-tooltip={visitWebsiteLabel}
+                >
+                  <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <path d="M12 3c2.5 2.6 3.75 5.7 3.75 9S14.5 18.4 12 21c-2.5-2.6-3.75-5.7-3.75-9S9.5 5.6 12 3z" />
+                  </svg>
+                </a>
+              )}
+              <a
+                class="project-icon-link"
+                href={project.repo}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${viewRepositoryLabel}: ${project.title}`}
+                data-tooltip={viewRepositoryLabel}
+              >
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                  <path d="M9 19c-4 1.5-4-2-5.5-2.5" />
+                  <path d="M15 22v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 3.8 5.4 4.1 5.4 4.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 10.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V22" />
+                </svg>
+              </a>
+            </div>
+          </div>
+          <span class="project-summary">{project.summary}</span>
+        </div>
+      </li>
+    ))}
+  </ul>
+  <figure class="projects-gif">
+    <img
+      src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdDExbWlyNTk5NW1paDhoN2lkcGVycHU4YzZ3NGk1ZXA5ZGhuYnhrcSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/QMHoU66sBXqqLqYvGO/giphy.gif"
+      alt={gifAlt}
+    />
+  </figure>
 </section>

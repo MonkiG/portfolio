@@ -16,7 +16,7 @@ const { content } = Astro.props;
   <section class="section-grid" aria-label={content.sectionsLabel}>
     <div class="main-sections">
       <ExperienceSection {...content.experience} />
-      <ProjectsSection {...content.projects} />
+      <ProjectsSection lang={content.lang} {...content.projects} />
     </div>
     <aside class="side-sections">
       <LanguagesSection {...content.languages} />
@@ -24,5 +24,3 @@ const { content } = Astro.props;
     </aside>
   </section>
 </main>
-
-<script src="/main.js" is:inline></script>

@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from "astro:content";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ProjectDetail from "../../components/ProjectDetail.astro";
+import { portfolioContent } from "../../i18n/content";
+
+export async function getStaticPaths() {
+  const all = await getCollection("projects");
+  const esEntries = all.filter(
+    (entry) => entry.id.startsWith("es/") && entry.data.detailPage === true,
+  );
+
+  return esEntries.map((entry) => {
+    const slug = entry.id.slice("es/".length);
+    const other = all.find(
+      (e) => e.id.startsWith("en/") && e.data.linkKey === entry.data.linkKey,
+    );
+    const otherHref = other ? `/en/projects/${other.id.slice("en/".length)}` : "/en/";
+    return { params: { slug }, props: { entry, otherHref } };
+  });
+}
+
+const { entry, otherHref } = Astro.props;
+const content = portfolioContent.es;
+const labels = content.projects;
+const { Content } = await render(entry);
+---
+
+<BaseLayout
+  lang={content.lang}
+  title={`${entry.data.title} · ${content.metadata.title}`}
+  description={entry.data.summary}
+  ogTitle={entry.data.title}
+  ogDescription={entry.data.summary}
+>
+  <ProjectDetail
+    title={entry.data.title}
+    stack={entry.data.stack}
+    vibecoded={entry.data.vibecoded}
+    vibecodedLabel={labels.vibecodedLabel}
+    repo={entry.data.repo}
+    homepage={entry.data.homepage}
+    backHref="/"
+    backLabel={labels.backLabel}
+    stackLabel={labels.stackLabel}
+    visitWebsiteLabel={labels.visitWebsiteLabel}
+    viewRepositoryLabel={labels.viewRepositoryLabel}
+    languageSwitch={{
+      href: otherHref,
+      label: content.languageSwitch.label,
+      ariaLabel: content.languageSwitch.ariaLabel,
+    }}
+  >
+    <Content />
+  </ProjectDetail>
+</BaseLayout>
