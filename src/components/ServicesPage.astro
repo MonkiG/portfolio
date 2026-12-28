@@ -1,0 +1,75 @@
+---
+import SiteNav from "./SiteNav.astro";
+import { email, sharedLinks } from "../i18n/content";
+import "../styles/blog.css";
+import "../styles/services.css";
+
+const { content } = Astro.props;
+const pad = (n: number) => String(n).padStart(2, "0");
+const linkedin = sharedLinks.find((l) => l.label === "LinkedIn");
+---
+
+<main class="shell">
+  <SiteNav nav={content.nav} toggle={content.toggle} />
+
+  <section class="blog-intro services-intro">
+    <p class="eyebrow">{content.intro.eyebrow}</p>
+    <h1 class="blog-title">{content.intro.title}</h1>
+    <p class="lede blog-lede">{content.intro.lede}</p>
+  </section>
+
+  <ul class="services-grid" aria-label={content.servicesLabel}>
+    {content.services.map((service, i) => (
+      <li class="service-card">
+        <div class="service-card__top">
+          <span class="service-card__number">{pad(i + 1)}</span>
+          <svg class="service-card__icon" aria-hidden="true" viewBox="0 0 24 24" set:html={service.icon} />
+        </div>
+        <h2 class="service-card__title">{service.title}</h2>
+        <p class="service-card__summary">{service.summary}</p>
+        <p class="service-card__label">{content.includesLabel}</p>
+        <ul class="service-card__includes">
+          {service.includes.map((item) => <li>{item}</li>)}
+        </ul>
+        <div class="project-stack service-card__stack">
+          {service.stack.map((tech) => <span class="stack-chip">{tech}</span>)}
+        </div>
+      </li>
+    ))}
+  </ul>
+
+  <section class="services-process" aria-labelledby="process-title">
+    <h2 id="process-title" class="services-section-title">{content.process.title}</h2>
+    <ol class="process-steps">
+      {content.process.steps.map((step, i) => (
+        <li class="process-step">
+          <span class="process-step__number">{pad(i + 1)}</span>
+          <strong class="process-step__title">{step.title}</strong>
+          <p class="process-step__text">{step.text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="services-cta" aria-labelledby="cta-title">
+    <div>
+      <h2 id="cta-title" class="services-cta__title">{content.cta.title}</h2>
+      <p class="services-cta__text">{content.cta.text}</p>
+    </div>
+    <div class="services-cta__actions">
+      <button
+        type="button"
+        class="services-button services-button--primary"
+        data-copy-email={email}
+        data-copied-message={content.cta.copiedMessage}
+      >
+        {content.cta.emailLabel}
+      </button>
+      {linkedin && (
+        <a class="services-button" href={linkedin.href} target="_blank" rel="noopener noreferrer">
+          {content.cta.linkedinLabel}
+        </a>
+      )}
+    </div>
+  </section>
+</main>
