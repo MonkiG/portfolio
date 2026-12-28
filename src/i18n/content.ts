@@ -85,7 +85,7 @@ export const portfolioContent = {
         },
         {
           period: "Finales 2024 - Principios 2025",
-          role: "Profesor Asistente — Bases de Datos NoSQL",
+          role: "Profesor Asistente, Bases de Datos NoSQL",
           organization: "Centro Universitario de la Costa",
           url: "https://www.cuc.udg.mx/",
           location: "Puerto Vallarta, México",
@@ -198,7 +198,7 @@ export const portfolioContent = {
         },
         {
           period: "Late 2024 - Early 2025",
-          role: "Teaching Assistant — NoSQL Databases",
+          role: "Teaching Assistant, NoSQL Databases",
           organization: "Centro Universitario de la Costa",
           url: "https://www.cuc.udg.mx/",
           location: "Puerto Vallarta, Mexico",
