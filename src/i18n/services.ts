@@ -60,15 +60,12 @@ const loremLede =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
 const loremCtaText = "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.";
 
-// Every visible string is lorem ipsum on purpose: no real copy on this
-// route for now. Only the hrefs differ between locales.
+// All copy unique to this route is lorem ipsum on purpose for now. Shared
+// components (nav, layout) keep their real labels.
 const loremCopy = {
   metaTitle: "Lorem ipsum",
   metaDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
   keywords: "lorem, ipsum, dolor",
-  brandLabel: "Lorem Ipsum",
-  author: "Lorem Ipsum",
-  siteName: "Lorem Ipsum",
   intro: {
     eyebrow: "Lorem",
     title: "Lorem ipsum dolor",
@@ -95,14 +92,22 @@ export const servicesContent = {
     ...loremCopy,
     lang: "es",
     ogUrl: "https://monkig.dev/servicios",
-    nav: { homeHref: "/", homeLabel: "Lorem", brandLabel: loremCopy.brandLabel, emailCopiedMessage: "Lorem ipsum dolor!", emailAriaLabel: "Lorem ipsum" },
-    toggle: { href: "/en/services", label: "Ipsum", ariaLabel: "Lorem ipsum" },
+    nav: { homeHref: "/", homeLabel: "Inicio" },
+    toggle: {
+      href: "/en/services",
+      label: "English",
+      ariaLabel: "Switch language to English",
+    },
   },
   en: {
     ...loremCopy,
     lang: "en",
     ogUrl: "https://monkig.dev/en/services",
-    nav: { homeHref: "/en/", homeLabel: "Lorem", brandLabel: loremCopy.brandLabel, emailCopiedMessage: "Lorem ipsum dolor!", emailAriaLabel: "Lorem ipsum" },
-    toggle: { href: "/servicios", label: "Ipsum", ariaLabel: "Lorem ipsum" },
+    nav: { homeHref: "/en/", homeLabel: "Home" },
+    toggle: {
+      href: "/servicios",
+      label: "Español",
+      ariaLabel: "Cambiar idioma a español",
+    },
   },
 };
