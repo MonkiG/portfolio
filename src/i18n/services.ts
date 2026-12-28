@@ -1,5 +1,4 @@
-// Placeholder (lorem ipsum) copy for the services page. Edit this file to
-// change the services shown at /servicios and /en/services.
+// Placeholder copy for the services page (/servicios and /en/services).
 
 const icons = {
   web: '<rect x="3" y="4" width="18" height="16" rx="1" /><line x1="3" y1="9" x2="21" y2="9" /><line x1="7" y1="6.5" x2="7" y2="6.5" />',
@@ -61,69 +60,49 @@ const loremLede =
   "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
 const loremCtaText = "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.";
 
+// Every visible string is lorem ipsum on purpose: no real copy on this
+// route for now. Only the hrefs differ between locales.
+const loremCopy = {
+  metaTitle: "Lorem ipsum",
+  metaDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.",
+  keywords: "lorem, ipsum, dolor",
+  brandLabel: "Lorem Ipsum",
+  author: "Lorem Ipsum",
+  siteName: "Lorem Ipsum",
+  intro: {
+    eyebrow: "Lorem",
+    title: "Lorem ipsum dolor",
+    lede: loremLede,
+  },
+  servicesLabel: "Lorem ipsum",
+  includesLabel: "Lorem",
+  services: loremServices,
+  process: {
+    title: "Lorem ipsum",
+    steps: loremSteps,
+  },
+  cta: {
+    title: "Lorem ipsum dolor sit amet?",
+    text: loremCtaText,
+    emailLabel: "Lorem ipsum",
+    copiedMessage: "Lorem ipsum dolor!",
+    linkedinLabel: "Dolor sit amet",
+  },
+};
+
 export const servicesContent = {
   es: {
+    ...loremCopy,
     lang: "es",
-    metaTitle: "Servicios | Ramón Hernández",
-    metaDescription:
-      "Servicios de desarrollo web, backend, mantenimiento, automatización y consultoría técnica por Ramón Hernández.",
     ogUrl: "https://monkig.dev/servicios",
-    nav: { homeHref: "/", homeLabel: "Inicio" },
-    toggle: {
-      href: "/en/services",
-      label: "English",
-      ariaLabel: "Switch language to English",
-    },
-    intro: {
-      eyebrow: "Servicios",
-      title: "Cómo puedo ayudarte",
-      lede: loremLede,
-    },
-    servicesLabel: "Lista de servicios",
-    includesLabel: "Incluye",
-    services: loremServices,
-    process: {
-      title: "Cómo trabajo",
-      steps: loremSteps,
-    },
-    cta: {
-      title: "¿Tienes un proyecto en mente?",
-      text: loremCtaText,
-      emailLabel: "Copiar mi correo",
-      copiedMessage: "¡Correo copiado al portapapeles!",
-      linkedinLabel: "Escríbeme en LinkedIn",
-    },
+    nav: { homeHref: "/", homeLabel: "Lorem", brandLabel: loremCopy.brandLabel, emailCopiedMessage: "Lorem ipsum dolor!", emailAriaLabel: "Lorem ipsum" },
+    toggle: { href: "/en/services", label: "Ipsum", ariaLabel: "Lorem ipsum" },
   },
   en: {
+    ...loremCopy,
     lang: "en",
-    metaTitle: "Services | Ramón Hernández",
-    metaDescription:
-      "Web development, backend, maintenance, automation and technical consulting services by Ramón Hernández.",
     ogUrl: "https://monkig.dev/en/services",
-    nav: { homeHref: "/en/", homeLabel: "Home" },
-    toggle: {
-      href: "/servicios",
-      label: "Español",
-      ariaLabel: "Cambiar idioma a español",
-    },
-    intro: {
-      eyebrow: "Services",
-      title: "How I can help",
-      lede: loremLede,
-    },
-    servicesLabel: "Services list",
-    includesLabel: "Includes",
-    services: loremServices,
-    process: {
-      title: "How I work",
-      steps: loremSteps,
-    },
-    cta: {
-      title: "Have a project in mind?",
-      text: loremCtaText,
-      emailLabel: "Copy my email",
-      copiedMessage: "Email copied to clipboard!",
-      linkedinLabel: "Message me on LinkedIn",
-    },
+    nav: { homeHref: "/en/", homeLabel: "Lorem", brandLabel: loremCopy.brandLabel, emailCopiedMessage: "Lorem ipsum dolor!", emailAriaLabel: "Lorem ipsum" },
+    toggle: { href: "/servicios", label: "Ipsum", ariaLabel: "Lorem ipsum" },
   },
 };

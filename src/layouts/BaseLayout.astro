@@ -11,6 +11,8 @@ const {
   ogUrl = "https://monkig.dev",
   ogImage = "https://monkig.dev/icon-og.png",
   noindex = false,
+  author = "Ramón Hernández",
+  siteName = "Ramón Hernández Portfolio",
 } = Astro.props;
 ---
 
@@ -24,14 +26,14 @@ const {
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
-    <meta name="author" content="Ramón Hernández" />
+    <meta name="author" content={author} />
     <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
 
     <meta property="og:title" content={ogTitle} />
     <meta property="og:description" content={ogDescription} />
     <meta property="og:url" content={ogUrl} />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Ramón Hernández Portfolio" />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="512" />
