@@ -541,7 +541,7 @@ time,
 }
 
 .projects-gif {
-    margin: 28px 0 0;
+    margin: 0;
 }
 
 .projects-gif img {
@@ -733,7 +733,7 @@ time,
     }
 
     /* Flatten both columns so the panels stack in their numbered order
-       (01 experience, 02 languages, 03 interests, 04 projects). */
+       (01 experience, 02 languages, 03 interests, 04 projects), with the gif last. */
     .main-sections,
     .side-sections {
         display: contents;
@@ -747,6 +747,7 @@ time,
     .section-grid .languages { order: 2; }
     .section-grid .interests { order: 3; }
     .section-grid .projects { order: 4; }
+    .section-grid .projects-gif { order: 5; }
 
     .section-grid::before {
         display: none;

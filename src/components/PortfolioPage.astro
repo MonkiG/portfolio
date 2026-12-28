@@ -21,6 +21,12 @@ const { content } = Astro.props;
     <aside class="side-sections">
       <LanguagesSection {...content.languages} />
       <InterestsSection {...content.interests} />
+      <figure class="projects-gif">
+        <img
+          src="https://media1.giphy.com/media/v1.Y2lkPTc5MGI3NjExdDExbWlyNTk5NW1paDhoN2lkcGVycHU4YzZ3NGk1ZXA5ZGhuYnhrcSZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/QMHoU66sBXqqLqYvGO/giphy.gif"
+          alt={content.projects.gifAlt}
+        />
+      </figure>
     </aside>
   </section>
 </main>
