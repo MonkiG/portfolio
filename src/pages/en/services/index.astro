@@ -1,0 +1,20 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro'
+import ServicesPage from '../../../components/ServicesPage.astro'
+import { servicesContent } from '../../../i18n/services'
+
+const content = servicesContent.en
+---
+
+<BaseLayout
+  lang={content.lang}
+  title={content.metaTitle}
+  description={content.metaDescription}
+  keywords={content.keywords}
+  ogTitle={content.metaTitle}
+  ogDescription={content.metaDescription}
+  ogUrl={content.ogUrl}
+  noindex
+>
+  <ServicesPage content={content} />
+</BaseLayout>
